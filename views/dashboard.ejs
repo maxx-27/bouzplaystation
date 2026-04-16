@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kinetic Console - Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#89acff",
+            "background": "#0e0e0e",
+            "on-error-container": "#ffa8a3",
+            "surface-container": "#1a1a1a",
+            "on-primary-fixed": "#000000",
+            "primary": "#89acff",
+            "tertiary-fixed": "#ff9385",
+            "on-tertiary": "#4a0001",
+            "surface-variant": "#262626",
+            "on-secondary-fixed-variant": "#00691e",
+            "surface-container-lowest": "#000000",
+            "surface-container-high": "#20201f",
+            "inverse-surface": "#fcf9f8",
+            "tertiary-container": "#f9362c",
+            "on-background": "#ffffff",
+            "on-secondary-container": "#e5ffde",
+            "error-container": "#9f0519",
+            "secondary-fixed": "#7afa81",
+            "on-surface": "#ffffff",
+            "on-secondary-fixed": "#004812",
+            "error-dim": "#d7383b",
+            "inverse-primary": "#2b5bb5",
+            "error": "#ff716c",
+            "outline": "#767575",
+            "on-secondary": "#005e1a",
+            "primary-container": "#749efc",
+            "surface-dim": "#0e0e0e",
+            "secondary-container": "#006e20",
+            "outline-variant": "#484847",
+            "surface-bright": "#2c2c2c",
+            "primary-fixed": "#749efc",
+            "primary-dim": "#719cf9",
+            "surface-container-low": "#131313",
+            "tertiary": "#ff7162",
+            "surface": "#0e0e0e",
+            "on-primary-fixed-variant": "#002965",
+            "on-tertiary-fixed-variant": "#7a0004",
+            "on-tertiary-container": "#000000",
+            "on-primary-container": "#002052",
+            "secondary": "#7afa81",
+            "secondary-dim": "#6ceb75",
+            "primary-fixed-dim": "#6691ee",
+            "surface-container-highest": "#262626",
+            "on-surface-variant": "#adaaaa",
+            "on-primary": "#002b6a",
+            "on-tertiary-fixed": "#3a0001",
+            "tertiary-fixed-dim": "#ff7c6c",
+            "tertiary-dim": "#e2241f",
+            "on-error": "#490006",
+            "inverse-on-surface": "#565555"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      background: rgba(14, 14, 14, 0.7);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(173, 170, 170, 0.1);
+    }
+    .text-glow-primary {
+      text-shadow: 0 0 15px rgba(137, 172, 255, 0.5);
+    }
+    .pulse-red {
+      box-shadow: 0 0 0 0 rgba(249, 54, 44, 0.7);
+      animation: pulse-red 2s infinite;
+    }
+    @keyframes pulse-red {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 54, 44, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(249, 54, 44, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(249, 54, 44, 0); }
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #262626; border-radius: 10px; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary selection:text-on-primary antialiased">
+  <aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-[#1a1a1a] w-64 border-r border-opacity-15 border-[#adaaaa] tracking-tight z-50">
+    <div class="px-6 mb-10">
+      <h1 class="text-[#89acff] font-black uppercase tracking-tighter text-xl">Kinetic Console</h1>
+      <p class="text-on-surface-variant text-xs opacity-50 uppercase tracking-widest">Station Control</p>
+    </div>
+    <nav class="flex-1 space-y-2 px-3">
+      <a class="flex items-center gap-3 px-4 py-3 text-[#89acff] font-bold border-r-4 border-[#89acff] bg-[#262626] transition-all duration-200" href="#monitoring">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span>Dashboard</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#89acff] hover:bg-[#2c2c2c] transition-all duration-200" href="#customers">
+        <span class="material-symbols-outlined">group</span>
+        <span>Customers</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-[#adaaaa] hover:text-[#89acff] hover:bg-[#2c2c2c] transition-all duration-200" href="#finance">
+        <span class="material-symbols-outlined">payments</span>
+        <span>Finance</span>
+      </a>
+    </nav>
+    <div class="mt-auto px-4">
+      <div class="p-4 bg-surface-container-high rounded-xl flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center">
+          <span class="material-symbols-outlined text-primary">admin_panel_settings</span>
+        </div>
+        <div class="overflow-hidden">
+          <p class="text-sm font-bold truncate">Admin User</p>
+          <p class="text-xs text-on-surface-variant">Superuser</p>
+        </div>
+      </div>
+      <form method="POST" action="/logout" class="mt-3">
+        <button class="w-full bg-rose-600 hover:bg-rose-700 text-white text-sm py-2 rounded-xl font-semibold">Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 flex items-center justify-between px-8 z-40 bg-[#0e0e0e]/70 backdrop-blur-md shadow-[0px_20px_40px_rgba(0,0,0,0.4)]">
+    <div class="flex items-center gap-6">
+      <div class="relative group">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-on-surface-variant text-sm">search</span>
+        <input class="bg-surface-container-lowest border-none rounded-full pl-10 pr-4 py-1.5 text-sm w-64 focus:ring-2 focus:ring-[#89acff] transition-all outline-none" placeholder="Search consoles or renters..." type="text" />
+      </div>
+    </div>
+    <div class="flex items-center gap-6">
+      <a href="#monitoring" class="bg-gradient-to-br from-primary to-primary-container text-on-primary-fixed font-bold px-6 py-2 rounded-xl text-sm flex items-center gap-2 hover:opacity-90 transition-all active:scale-95">
+        <span class="material-symbols-outlined text-sm" style="font-variation-settings: 'wght' 700;">sports_esports</span>
+        Monitoring
+      </a>
+      <div class="flex items-center gap-4 text-on-surface-variant">
+        <button class="hover:text-[#89acff] transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+        <button class="hover:text-[#89acff] transition-colors"><span class="material-symbols-outlined">settings</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ml-64 pt-24 pb-12 px-8 min-h-screen space-y-8">
+    <header class="mb-4">
+      <h2 class="text-4xl font-black tracking-tight mb-2">Unit Monitoring</h2>
+      <div class="flex items-center gap-4 flex-wrap">
+        <div class="flex items-center gap-2 px-3 py-1 bg-secondary-container/20 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+          <span class="text-xs font-bold text-secondary uppercase tracking-widest">
+            <%= units.filter(u => u.is_active).length %> Consoles Active
+          </span>
+        </div>
+        <div class="flex items-center gap-2 px-3 py-1 bg-tertiary-container/20 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-tertiary"></span>
+          <span class="text-xs font-bold text-tertiary uppercase tracking-widest">
+            <%= units.filter(u => u.is_active && (u.remaining_seconds || 0) <= 600).length %> Sessions Expiring
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6" id="finance">
+      <div class="bg-surface-container rounded-2xl p-6 flex items-center gap-6 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="w-14 h-14 rounded-xl bg-secondary-container flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">trending_up</span>
+        </div>
+        <div>
+          <p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Total Income</p>
+          <h3 class="text-3xl font-black tracking-tighter text-on-background">Rp <%= formatter.toCurrency(summary.totalIn) %></h3>
+        </div>
+      </div>
+
+      <div class="bg-surface-container rounded-2xl p-6 flex items-center gap-6 relative overflow-hidden group">
+        <div class="absolute inset-0 bg-tertiary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="w-14 h-14 rounded-xl bg-tertiary-container flex items-center justify-center text-tertiary">
+          <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">trending_down</span>
+        </div>
+        <div>
+          <p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Total Expenses</p>
+          <h3 class="text-3xl font-black tracking-tighter text-on-background">Rp <%= formatter.toCurrency(summary.totalOut) %></h3>
+        </div>
+      </div>
+
+      <div class="bg-surface-container rounded-2xl p-6 flex items-center gap-6 relative overflow-hidden group border border-primary/20">
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-50"></div>
+        <div class="w-14 h-14 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-lg shadow-primary/40">
+          <span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+        </div>
+        <div class="relative z-10">
+          <p class="text-on-surface-variant text-xs font-bold uppercase tracking-widest mb-1">Net Cash Balance</p>
+          <h3 class="text-3xl font-black tracking-tighter text-on-background">Rp <%= formatter.toCurrency(summary.saldo) %></h3>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start" id="customers">
+      <section class="xl:col-span-4 bg-surface-container rounded-2xl p-6 space-y-6">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-primary">add_circle</span>
+          <h2 class="text-xl font-bold tracking-tight">Input Data</h2>
+        </div>
+
+        <div class="space-y-8">
+          <form id="formUnit" class="space-y-3" enctype="multipart/form-data">
+            <h3 class="text-sm uppercase tracking-widest text-on-surface-variant font-bold">Tambah Unit</h3>
+            <input name="name" required placeholder="Nama Unit (contoh: PS5 Ruang 1)" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <select name="category" required class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3">
+              <option value="">Pilih Kategori</option>
+              <option>PS5 Disc</option>
+              <option>PS5 Slim</option>
+              <option>PS4 Fat</option>
+              <option>PS4 Slim</option>
+              <option>PS3 Super Slim</option>
+              <option>PS2 Fat</option>
+            </select>
+            <input type="number" name="hourly_rate" min="1000" value="5000" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <input type="file" name="photo" accept="image/*" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <button class="w-full bg-primary text-on-primary font-bold py-3 rounded-xl">Simpan Unit</button>
+          </form>
+
+          <form id="formCustomer" class="space-y-3" enctype="multipart/form-data">
+            <h3 class="text-sm uppercase tracking-widest text-on-surface-variant font-bold">Tambah Customer</h3>
+            <input name="name" required placeholder="Nama Customer" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <input name="phone" placeholder="No HP" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <input name="address" placeholder="Alamat" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <select name="guarantee_type" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3">
+              <option value="">Pilih Jaminan</option>
+              <option>KTP</option>
+              <option>SIM</option>
+              <option>Kartu Pelajar</option>
+            </select>
+            <input type="file" name="photo" accept="image/*" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <button class="w-full bg-secondary-container text-on-secondary-container font-bold py-3 rounded-xl">Simpan Customer</button>
+          </form>
+
+          <form id="formFinance" class="space-y-3">
+            <h3 class="text-sm uppercase tracking-widest text-on-surface-variant font-bold">Input Keuangan Manual</h3>
+            <select name="type" required class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3">
+              <option value="IN">Uang Masuk</option>
+              <option value="OUT">Uang Keluar</option>
+            </select>
+            <input name="category" placeholder="Kategori (listrik/servis/dll)" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <input name="description" placeholder="Deskripsi" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <input type="number" name="amount" min="1" required placeholder="Nominal" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-3" />
+            <button class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary font-black py-3 rounded-xl uppercase tracking-widest">
+              Process Entry
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <section class="xl:col-span-8 space-y-6" id="monitoring">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="unitsContainer">
+          <% units.forEach(unit => { %>
+            <div class="unit-card bg-surface-container rounded-xl overflow-hidden group hover:bg-surface-bright transition-all duration-300 relative border border-outline-variant/20" data-unit-id="<%= unit.id %>">
+              <div class="absolute top-0 left-0 w-1 h-full <%= unit.is_active ? 'bg-primary' : 'bg-outline-variant' %>"></div>
+              <div class="p-6">
+                <div class="flex justify-between items-start mb-6">
+                  <div>
+                    <h3 class="text-xl font-bold tracking-tight"><%= unit.name %></h3>
+                    <p class="text-primary text-xs font-bold uppercase tracking-widest"><%= unit.category %></p>
+                    <p class="text-xs text-on-surface-variant mt-1">Tarif/Jam: Rp <%= formatter.toCurrency(unit.hourly_rate) %></p>
+                  </div>
+                  <% if (unit.is_active) { %>
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-secondary-container rounded-full text-secondary">
+                      <span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+                      <span class="text-[10px] font-bold uppercase tracking-widest">In-Game</span>
+                    </div>
+                  <% } else { %>
+                    <div class="flex items-center gap-1.5 px-3 py-1 bg-surface-container-high rounded-full text-on-surface-variant">
+                      <span class="material-symbols-outlined text-xs">hourglass_empty</span>
+                      <span class="text-[10px] font-bold uppercase tracking-widest">Available</span>
+                    </div>
+                  <% } %>
+                </div>
+
+                <div class="flex items-center gap-4 mb-6">
+                  <% if (unit.photo) { %>
+                    <img src="/uploads/<%= unit.photo %>" class="w-12 h-12 rounded-xl object-cover border-2 border-primary/20" />
+                  <% } else { %>
+                    <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center border-2 border-primary/20">
+                      <span class="material-symbols-outlined text-primary">sports_esports</span>
+                    </div>
+                  <% } %>
+                  <div>
+                    <p class="text-xs text-on-surface-variant font-medium">Current Renter</p>
+                    <p class="font-bold text-lg customer-name"><%= unit.customer_name || "-" %></p>
+                  </div>
+                </div>
+
+                <div class="space-y-4 mb-6">
+                  <div class="flex justify-between items-end">
+                    <div class="space-y-1">
+                      <p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Time Remaining</p>
+                      <p class="text-2xl font-black tracking-tighter text-glow-primary remaining-time" data-end="<%= unit.rental_end || '' %>">
+                        <%= unit.is_active ? unit.remaining_seconds + " detik" : "-" %>
+                      </p>
+                    </div>
+                    <p class="text-xs text-on-surface-variant">Status:
+                      <% if (unit.is_active) { %>
+                        <span class="text-secondary">Sedang Disewa</span>
+                      <% } else { %>
+                        <span class="text-on-surface">Tersedia</span>
+                      <% } %>
+                    </p>
+                  </div>
+                  <div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-primary to-primary-container <%= unit.is_active ? 'w-[60%]' : 'w-[0%]' %>"></div>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <form class="formStart space-y-2">
+                    <input type="hidden" name="unit_id" value="<%= unit.id %>" />
+                    <select name="customer_id" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-2 text-sm">
+                      <option value="">Tanpa Customer</option>
+                      <% customers.forEach(c => { %>
+                        <option value="<%= c.id %>"><%= c.name %> - <%= c.phone || "-" %></option>
+                      <% }) %>
+                    </select>
+                    <input type="number" min="1" name="duration_hours" placeholder="Durasi (jam)" class="w-full bg-surface-container-lowest border-none rounded-xl px-3 py-2 text-sm" />
+                    <button class="w-full bg-surface-container-highest text-primary font-bold py-3 rounded-xl text-sm hover:bg-primary hover:text-on-primary transition-all active:scale-95">Mulai Sewa</button>
+                  </form>
+                  <button class="btnFinish w-full bg-tertiary text-white font-bold py-3 rounded-xl text-sm hover:opacity-90 transition-all" data-id="<%= unit.id %>">
+                    Selesai Sewa
+                  </button>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+
+        <div class="bg-surface-container rounded-2xl overflow-hidden">
+          <div class="px-6 py-4 bg-surface-container-high">
+            <h3 class="text-lg font-bold flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">payments</span>
+              Riwayat Keuangan
+            </h3>
+          </div>
+          <div class="overflow-x-auto custom-scrollbar">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-high">
+                <tr>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Date &amp; Time</th>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Type</th>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Source</th>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Category</th>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Description</th>
+                  <th class="px-6 py-4 text-[10px] font-black uppercase tracking-widest text-on-surface-variant text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-variant/10">
+                <% financeRows.forEach(row => { %>
+                  <tr class="hover:bg-surface-bright transition-colors group">
+                    <td class="px-6 py-5 text-sm"><%= row.created_at %></td>
+                    <td class="px-6 py-5">
+                      <span class="px-3 py-1 text-[10px] font-black rounded-full uppercase <%= row.type === 'IN' ? 'bg-secondary-container text-secondary' : 'bg-tertiary-container text-tertiary' %>">
+                        <%= row.type %>
+                      </span>
+                    </td>
+                    <td class="px-6 py-5 text-sm text-on-surface-variant"><%= row.source %></td>
+                    <td class="px-6 py-5 text-sm text-on-surface-variant"><%= row.category || '-' %></td>
+                    <td class="px-6 py-5 text-sm text-on-surface-variant"><%= row.description || '-' %></td>
+                    <td class="px-6 py-5 text-right font-black tracking-tighter text-lg <%= row.type === 'IN' ? 'text-secondary' : 'text-tertiary' %>">
+                      <%= row.type === 'IN' ? '+' : '-' %>Rp <%= formatter.toCurrency(row.amount) %>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <section class="ml-64 px-8 pb-12">
+    <div class="bg-surface-container-low rounded-2xl p-8 border border-white/5">
+      <h4 class="text-lg font-bold mb-6 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">analytics</span>
+        Station Usage Metrics
+      </h4>
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div class="p-6 rounded-xl bg-surface-container-highest/50 border-b-2 border-primary">
+          <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Peak Concurrent</p>
+          <p class="text-3xl font-black"><%= units.filter(u => u.is_active).length %>/<%= units.length %></p>
+          <p class="text-xs text-secondary mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">trending_up</span> Active stations</p>
+        </div>
+        <div class="p-6 rounded-xl bg-surface-container-highest/50 border-b-2 border-secondary">
+          <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Daily Revenue</p>
+          <p class="text-3xl font-black">Rp <%= formatter.toCurrency(summary.totalIn) %></p>
+          <p class="text-xs text-secondary mt-2 flex items-center gap-1"><span class="material-symbols-outlined text-xs">payments</span> Gross income</p>
+        </div>
+        <div class="p-6 rounded-xl bg-surface-container-highest/50 border-b-2 border-primary-dim">
+          <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">Transactions</p>
+          <p class="text-3xl font-black"><%= financeRows.length %></p>
+          <p class="text-xs text-on-surface-variant mt-2">All recorded entries</p>
+        </div>
+        <div class="p-6 rounded-xl bg-surface-container-highest/50 border-b-2 border-tertiary">
+          <p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-1">System Health</p>
+          <p class="text-3xl font-black text-secondary">Optimal</p>
+          <p class="text-xs text-on-surface-variant mt-2">All nodes responding</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="alarmSound">
+    <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg" />
+  </audio>
+
+  <script>
+    function formatRemaining(seconds) {
+      if (seconds === null || seconds === undefined) return "-";
+      if (seconds <= 0) return "Waktu Habis";
+      const h = Math.floor(seconds / 3600);
+      const m = Math.floor((seconds % 3600) / 60);
+      const s = seconds % 60;
+      return h + "j " + m + "m " + s + "d";
+    }
+
+    async function postForm(url, formData) {
+      const res = await fetch(url, {
+        method: "POST",
+        body: formData
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
+      return data;
+    }
+
+    async function postJSON(url, json) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(json)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
+      return data;
+    }
+
+    document.getElementById("formUnit").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const fd = new FormData(e.target);
+        await postForm("/api/units", fd);
+        alert("Unit berhasil ditambahkan.");
+        location.reload();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById("formCustomer").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const fd = new FormData(e.target);
+        await postForm("/api/customers", fd);
+        alert("Customer berhasil ditambahkan.");
+        location.reload();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById("formFinance").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      try {
+        await postJSON("/api/finance/manual", {
+          type: form.type.value,
+          category: form.category.value,
+          description: form.description.value,
+          amount: form.amount.value
+        });
+        alert("Transaksi manual berhasil disimpan.");
+        location.reload();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.querySelectorAll(".formStart").forEach((form) => {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const unitId = form.unit_id.value;
+        try {
+          await postJSON("/api/units/" + unitId + "/start", {
+            customer_id: form.customer_id.value || null,
+            duration_hours: form.duration_hours.value
+          });
+          alert("Sewa dimulai.");
+          location.reload();
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    });
+
+    document.querySelectorAll(".btnFinish").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const unitId = btn.dataset.id;
+        try {
+          await postJSON("/api/units/" + unitId + "/finish", {});
+          alert("Sewa selesai & pendapatan otomatis tercatat.");
+          location.reload();
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    });
+
+    let alarmPlayedUnits = new Set();
+
+    async function pollStatus() {
+      try {
+        const res = await fetch("/api/units/status");
+        const data = await res.json();
+        const units = data.units || [];
+        const alarm = document.getElementById("alarmSound");
+
+        units.forEach((u) => {
+          const card = document.querySelector('.unit-card[data-unit-id="' + u.id + '"]');
+          if (!card) return;
+
+          const remainingEl = card.querySelector(".remaining-time");
+          if (remainingEl) {
+            remainingEl.textContent = u.is_active ? formatRemaining(u.remaining_seconds) : "-";
+          }
+
+          if (u.is_active && u.remaining_seconds <= 0) {
+            card.classList.add("bg-red-100", "border-red-500", "pulse-red");
+            if (!alarmPlayedUnits.has(u.id)) {
+              alarm.play().catch(() => {});
+              alarmPlayedUnits.add(u.id);
+            }
+          } else {
+            card.classList.remove("bg-red-100", "border-red-500", "pulse-red");
+            alarmPlayedUnits.delete(u.id);
+          }
+        });
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    setInterval(pollStatus, 10000);
+    pollStatus();
+  </script>
+</body>
+</html>

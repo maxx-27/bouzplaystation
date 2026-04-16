@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kinetic Console - Customers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#0e0e0e",
+            surface: "#1a1a1a",
+            primary: "#89acff",
+            secondary: "#7afa81",
+            muted: "#adaaaa",
+            danger: "#ff7162"
+          },
+          fontFamily: { body: ["Inter"] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-white font-body">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface border-r border-white/10 p-6">
+    <h1 class="text-primary font-black text-xl uppercase">Kinetic Console</h1>
+    <p class="text-xs text-muted tracking-widest uppercase">Station Control</p>
+    <nav class="mt-8 space-y-2">
+      <a href="/dashboard" class="block px-4 py-3 rounded-xl text-muted hover:text-primary hover:bg-white/5">Dashboard</a>
+      <a href="/customers" class="block px-4 py-3 rounded-xl bg-white/10 text-primary font-bold">Customers</a>
+      <a href="/finance" class="block px-4 py-3 rounded-xl text-muted hover:text-primary hover:bg-white/5">Finance</a>
+    </nav>
+    <form method="POST" action="/logout" class="mt-8">
+      <button class="w-full bg-rose-600 hover:bg-rose-700 py-2 rounded-xl">Logout</button>
+    </form>
+  </aside>
+
+  <main class="ml-64 p-8 space-y-8">
+    <h2 class="text-3xl font-black">Customer Management</h2>
+
+    <section class="bg-surface rounded-2xl p-6">
+      <h3 class="font-bold mb-4">Tambah Customer</h3>
+      <form id="formCustomer" class="grid md:grid-cols-2 gap-3" enctype="multipart/form-data">
+        <input name="name" required placeholder="Nama Customer" class="bg-black/40 rounded-xl border-none px-3 py-3" />
+        <input name="phone" placeholder="No HP" class="bg-black/40 rounded-xl border-none px-3 py-3" />
+        <input name="address" placeholder="Alamat" class="bg-black/40 rounded-xl border-none px-3 py-3 md:col-span-2" />
+        <select name="guarantee_type" class="bg-black/40 rounded-xl border-none px-3 py-3">
+          <option value="">Pilih Jaminan</option>
+          <option>KTP</option>
+          <option>SIM</option>
+          <option>Kartu Pelajar</option>
+        </select>
+        <input type="file" name="photo" accept="image/*" class="bg-black/40 rounded-xl border-none px-3 py-3" />
+        <button class="md:col-span-2 bg-primary text-black font-bold py-3 rounded-xl">Simpan Customer</button>
+      </form>
+    </section>
+
+    <section class="bg-surface rounded-2xl p-6">
+      <h3 class="font-bold mb-4">Daftar Customer</h3>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <% customers.forEach(c => { %>
+          <div class="bg-black/30 rounded-xl p-4 border border-white/10">
+            <div class="flex items-center gap-3 mb-3">
+              <% if (c.photo) { %>
+                <img src="/uploads/<%= c.photo %>" class="w-12 h-12 rounded-xl object-cover" />
+              <% } else { %>
+                <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-primary">person</span>
+                </div>
+              <% } %>
+              <div>
+                <p class="font-semibold"><%= c.name %></p>
+                <p class="text-xs text-muted"><%= c.phone || "-" %></p>
+              </div>
+            </div>
+            <p class="text-sm text-muted">Alamat: <span class="text-white"><%= c.address || "-" %></span></p>
+            <p class="text-sm text-muted">Jaminan: <span class="text-white"><%= c.guarantee_type || "-" %></span></p>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function postForm(url, formData) {
+      const res = await fetch(url, { method: "POST", body: formData });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
+      return data;
+    }
+
+    document.getElementById("formCustomer").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const fd = new FormData(e.target);
+        await postForm("/api/customers", fd);
+        alert("Customer berhasil ditambahkan.");
+        location.reload();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Kinetic Console - Finance</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            background: "#0e0e0e",
+            surface: "#1a1a1a",
+            primary: "#89acff",
+            secondary: "#7afa81",
+            danger: "#ff7162",
+            muted: "#adaaaa"
+          },
+          fontFamily: { body: ["Inter"] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-white font-body">
+  <aside class="fixed left-0 top-0 h-full w-64 bg-surface border-r border-white/10 p-6">
+    <h1 class="text-primary font-black text-xl uppercase">Kinetic Console</h1>
+    <p class="text-xs text-muted tracking-widest uppercase">Station Control</p>
+    <nav class="mt-8 space-y-2">
+      <a href="/dashboard" class="block px-4 py-3 rounded-xl text-muted hover:text-primary hover:bg-white/5">Dashboard</a>
+      <a href="/customers" class="block px-4 py-3 rounded-xl text-muted hover:text-primary hover:bg-white/5">Customers</a>
+      <a href="/finance" class="block px-4 py-3 rounded-xl bg-white/10 text-primary font-bold">Finance</a>
+    </nav>
+    <form method="POST" action="/logout" class="mt-8">
+      <button class="w-full bg-rose-600 hover:bg-rose-700 py-2 rounded-xl">Logout</button>
+    </form>
+  </aside>
+
+  <main class="ml-64 p-8 space-y-8">
+    <h2 class="text-3xl font-black">Finance Dashboard</h2>
+
+    <section class="grid md:grid-cols-3 gap-4">
+      <div class="bg-surface rounded-2xl p-4">
+        <p class="text-sm text-muted">Total Income</p>
+        <h3 class="text-2xl font-black text-secondary">Rp <%= formatter.toCurrency(summary.totalIn) %></h3>
+      </div>
+      <div class="bg-surface rounded-2xl p-4">
+        <p class="text-sm text-muted">Total Expenses</p>
+        <h3 class="text-2xl font-black text-danger">Rp <%= formatter.toCurrency(summary.totalOut) %></h3>
+      </div>
+      <div class="bg-surface rounded-2xl p-4">
+        <p class="text-sm text-muted">Saldo Kas</p>
+        <h3 class="text-2xl font-black text-primary">Rp <%= formatter.toCurrency(summary.saldo) %></h3>
+      </div>
+    </section>
+
+    <section class="bg-surface rounded-2xl p-6">
+      <h3 class="font-bold mb-4">Input Keuangan Manual</h3>
+      <form id="formFinance" class="grid md:grid-cols-5 gap-3">
+        <select name="type" required class="bg-black/40 rounded-xl border-none px-3 py-3">
+          <option value="IN">Uang Masuk</option>
+          <option value="OUT">Uang Keluar</option>
+        </select>
+        <input name="category" placeholder="Kategori" class="bg-black/40 rounded-xl border-none px-3 py-3" />
+        <input name="description" placeholder="Deskripsi" class="bg-black/40 rounded-xl border-none px-3 py-3 md:col-span-2" />
+        <input type="number" name="amount" min="1" required placeholder="Nominal" class="bg-black/40 rounded-xl border-none px-3 py-3" />
+        <button class="md:col-span-5 bg-primary text-black font-bold py-3 rounded-xl">Simpan Transaksi</button>
+      </form>
+    </section>
+
+    <section class="bg-surface rounded-2xl p-6">
+      <h3 class="font-bold mb-4">Riwayat Keuangan</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left border-b border-white/10">
+              <th class="py-2">Waktu</th>
+              <th class="py-2">Tipe</th>
+              <th class="py-2">Sumber</th>
+              <th class="py-2">Kategori</th>
+              <th class="py-2">Deskripsi</th>
+              <th class="py-2">Nominal</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% financeRows.forEach(row => { %>
+              <tr class="border-b border-white/5">
+                <td class="py-2"><%= row.created_at %></td>
+                <td class="py-2 <%= row.type === 'IN' ? 'text-secondary' : 'text-danger' %>"><%= row.type %></td>
+                <td class="py-2"><%= row.source %></td>
+                <td class="py-2"><%= row.category || '-' %></td>
+                <td class="py-2"><%= row.description || '-' %></td>
+                <td class="py-2">Rp <%= formatter.toCurrency(row.amount) %></td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    async function postJSON(url, json) {
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(json)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Terjadi kesalahan.");
+      return data;
+    }
+
+    document.getElementById("formFinance").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.target;
+      try {
+        await postJSON("/api/finance/manual", {
+          type: form.type.value,
+          category: form.category.value,
+          description: form.description.value,
+          amount: form.amount.value
+        });
+        alert("Transaksi manual berhasil disimpan.");
+        location.reload();
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+  </script>
+</body>
+</html>
